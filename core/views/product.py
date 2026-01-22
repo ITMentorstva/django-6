@@ -1,7 +1,8 @@
-
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseNotAllowed
 from django.shortcuts import render
 from ..models import Product
+
 
 
 def product(request, name):
@@ -11,23 +12,3 @@ def product(request, name):
         return HttpResponseNotFound("Proizvod koji trazite nije pronadjen!")
 
     return render(request, 'product.html', {"product": product})
-
-
-def create_product(request):
-    return render(request, 'product_create.html')
-
-def save_product(request):
-
-    if request.method != "POST":
-        return HttpResponseNotAllowed('This method is not allowed!')
-
-    title = request.POST.get("title")
-    price = request.POST.get("price")
-    description = request.POST.get("description")
-
-    if not title or not price or not description:
-        return HttpResponse("All fields are required", status=400)
-
-    product = Product(title=title, price=price, description=description)
-    product.save() # INSERT INTO products (title, price, description) VALUES ()...
-    return HttpResponse(f'This is a {title}, {price}, {description}', status=201)
