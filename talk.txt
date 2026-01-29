@@ -1,0 +1,3 @@
+
+Model:
+- Categories: name -> jedinstveno, max 64

@@ -27,6 +27,12 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+# http://127.0.0.1:8000/media
+MEDIA_URL = "/media/"
+
+# /home/users/Toma/Django/prviprojekat/media
+MEDIA_ROOT = BASE_DIR / "media"
+
 
 # Application definition
 
